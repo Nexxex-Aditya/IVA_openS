@@ -1,0 +1,140 @@
+name: desktop_rpa
+version: "1.0.0"
+description: |
+  Automate desktop applications with GUI interaction.
+  Control mouse, keyboard, and windows.
+  Take screenshots and read screen content.
+  Perfect for automating proprietary software.
+
+author: IVA Core Team
+tags:
+  - rpa
+  - automation
+  - desktop
+  - gui
+  - windows
+
+triggers:
+  keywords:
+    - click
+    - type
+    - keyboard
+    - mouse
+    - desktop
+    - application
+    - window
+    - screenshot
+    - open app
+    - automate
+  intents:
+    - desktop_automation
+    - gui_control
+    - rpa
+
+inputs:
+  - name: action
+    type: string
+    description: RPA action to perform
+    required: true
+    options:
+      - click
+      - double_click
+      - right_click
+      - type_text
+      - press_key
+      - hotkey
+      - screenshot
+      - find_text
+      - find_image
+      - move_mouse
+      - scroll
+      - get_window
+      - focus_window
+      - list_windows
+      - open_app
+      - close_app
+      
+  - name: x
+    type: integer
+    description: X coordinate for click/move
+    required: false
+    
+  - name: y
+    type: integer
+    description: Y coordinate for click/move
+    required: false
+    
+  - name: text
+    type: string
+    description: Text to type or search for
+    required: false
+    
+  - name: key
+    type: string
+    description: Key to press (enter, tab, escape, etc.)
+    required: false
+    
+  - name: keys
+    type: array
+    description: Keys for hotkey combination (e.g., ["ctrl", "c"])
+    required: false
+    
+  - name: window_title
+    type: string
+    description: Window title to find/focus
+    required: false
+    
+  - name: app_path
+    type: string
+    description: Path to application to open
+    required: false
+    
+  - name: delay
+    type: number
+    description: Delay in seconds before action
+    required: false
+    default: 0.5
+
+outputs:
+  - name: success
+    type: boolean
+    description: Whether action succeeded
+    
+  - name: screenshot_path
+    type: string
+    description: Path to captured screenshot
+    
+  - name: found_position
+    type: object
+    description: Position of found text/image
+    
+  - name: windows
+    type: array
+    description: List of windows
+
+execution:
+  type: python
+  handler: handlers.rpa_action
+  timeout: 60
+  requires:
+    - pyautogui
+    - pillow
+
+llm_guidance: |
+  Use this skill to automate desktop applications:
+  - Click buttons and menus
+  - Type text in forms
+  - Press keyboard shortcuts
+  - Navigate between windows
+  - Take screenshots
+  - Find text or images on screen
+  
+  IMPORTANT: This requires the user's desktop to be visible.
+  Use delays between actions for reliability.
+  
+  Examples:
+  - "Click at coordinates 500, 300"
+  - "Type 'Hello World' in the active window"
+  - "Press Ctrl+S to save"
+  - "Take a screenshot"
+  - "Open Excel application"

@@ -1,0 +1,130 @@
+name: api_caller
+version: "1.0.0"
+description: |
+  Make HTTP requests to external APIs.
+  Supports REST APIs with GET, POST, PUT, DELETE methods.
+  Handle authentication, headers, and response parsing.
+  Perfect for integrating with external services.
+
+author: IVA Core Team
+tags:
+  - api
+  - http
+  - integration
+  - rest
+  - webhook
+
+triggers:
+  keywords:
+    - call api
+    - api request
+    - http request
+    - fetch data
+    - send request
+    - webhook
+    - rest api
+    - get from api
+    - post to api
+  intents:
+    - api_call
+    - http_request
+    - integration
+
+inputs:
+  - name: url
+    type: string
+    description: API endpoint URL
+    required: true
+    
+  - name: method
+    type: string
+    description: HTTP method
+    required: false
+    default: GET
+    options:
+      - GET
+      - POST
+      - PUT
+      - PATCH
+      - DELETE
+      
+  - name: headers
+    type: object
+    description: Request headers
+    required: false
+    default: {}
+    
+  - name: body
+    type: object
+    description: Request body (for POST/PUT/PATCH)
+    required: false
+    
+  - name: params
+    type: object
+    description: Query parameters
+    required: false
+    default: {}
+    
+  - name: auth_type
+    type: string
+    description: Authentication type
+    required: false
+    options:
+      - none
+      - bearer
+      - basic
+      - api_key
+      
+  - name: auth_value
+    type: string
+    description: Authentication value (token, key, etc.)
+    required: false
+    
+  - name: timeout
+    type: integer
+    description: Request timeout in seconds
+    required: false
+    default: 30
+
+outputs:
+  - name: status_code
+    type: integer
+    description: HTTP status code
+    
+  - name: data
+    type: any
+    description: Response data (parsed JSON if applicable)
+    
+  - name: headers
+    type: object
+    description: Response headers
+    
+  - name: success
+    type: boolean
+    description: Whether request was successful
+
+execution:
+  type: python
+  handler: handlers.api_request
+  timeout: 60
+  requires:
+    - httpx
+
+llm_guidance: |
+  Use this skill when the user wants to:
+  - Call an external API
+  - Fetch data from a web service
+  - Send data to a webhook
+  - Integrate with third-party services
+  - Make HTTP requests
+  
+  Supports:
+  - All HTTP methods (GET, POST, PUT, DELETE, etc.)
+  - Authentication (Bearer token, API key, Basic auth)
+  - JSON request/response handling
+  - Custom headers
+  
+  Examples:
+  - "Get data from https://api.example.com/users"
+  - "Post this data to the webhook"
+  - "Call the weather API for New York"

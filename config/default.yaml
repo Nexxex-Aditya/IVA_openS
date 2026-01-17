@@ -1,0 +1,42 @@
+llm:
+  backend: ollama
+  model: auto
+  ollama_host: http://localhost:11434
+  temperature: 0.7
+  max_tokens: 2048
+  timeout: 120
+
+memory:
+  learning_mode: global
+  db_path: ./data/tom.db
+  vector_path: ./data/vectors
+  embedding_model: all-MiniLM-L6-v2
+  retrieval_top_k: 5
+  max_conversation_turns: 20
+
+skills:
+  builtin_path: ./iva/skills/builtin
+  user_path: ./user_skills
+  hot_reload: true
+  execution_timeout: 60
+
+brain:
+  max_planning_steps: 10
+  max_retries: 3
+  learn_from_tasks: true
+  verification_mode: auto
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  cors_origins:
+    - http://localhost:3000
+    - http://localhost:5173
+  rate_limit: 0
+  websocket_enabled: true
+
+logging:
+  level: INFO
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  file: ./data/logs/tom.log
+  rich_console: true

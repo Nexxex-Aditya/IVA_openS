@@ -1,0 +1,116 @@
+name: web_browser
+version: "1.0.0"
+description: |
+  Browse the web, extract content, take screenshots, and automate web interactions.
+  Can search, scrape data, fill forms, and navigate websites.
+  Perfect for research, data collection, and web automation.
+
+author: IVA Core Team
+tags:
+  - web
+  - browser
+  - scraping
+  - research
+  - automation
+
+triggers:
+  keywords:
+    - browse
+    - search web
+    - search online
+    - google
+    - website
+    - web page
+    - scrape
+    - extract from
+    - screenshot
+    - navigate
+    - open url
+  intents:
+    - web_search
+    - browse_web
+    - scrape_data
+    - research
+
+inputs:
+  - name: url
+    type: string
+    description: URL to navigate to
+    required: false
+    
+  - name: search_query
+    type: string
+    description: Search query for web search
+    required: false
+    
+  - name: action
+    type: string
+    description: Action to perform (navigate, search, extract, screenshot)
+    required: true
+    options:
+      - navigate
+      - search
+      - extract_text
+      - extract_links
+      - screenshot
+      - get_title
+      
+  - name: selector
+    type: string
+    description: CSS selector for specific element extraction
+    required: false
+    
+  - name: wait_seconds
+    type: integer
+    description: Seconds to wait for page load
+    required: false
+    default: 3
+
+outputs:
+  - name: content
+    type: string
+    description: Extracted content or page text
+    
+  - name: title
+    type: string
+    description: Page title
+    
+  - name: url
+    type: string
+    description: Current URL
+    
+  - name: links
+    type: array
+    description: List of links found
+    
+  - name: screenshot_path
+    type: string
+    description: Path to saved screenshot
+
+execution:
+  type: python
+  handler: handlers.browser_action
+  timeout: 60
+  requires:
+    - httpx
+    - beautifulsoup4
+
+llm_guidance: |
+  Use this skill when the user wants to:
+  - Search the web for information
+  - Read content from a website
+  - Extract data from web pages
+  - Take screenshots of websites
+  - Research topics online
+  
+  Actions available:
+  - search: Search using DuckDuckGo
+  - navigate: Open a URL and get content
+  - extract_text: Get text from a page
+  - extract_links: Get all links from a page
+  - screenshot: Save a screenshot
+  
+  Examples:
+  - "Search for latest AI news"
+  - "Get the content from example.com"
+  - "Find links on this webpage"

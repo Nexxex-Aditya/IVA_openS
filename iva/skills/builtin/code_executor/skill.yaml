@@ -1,0 +1,105 @@
+name: code_executor
+version: "1.0.0"
+description: |
+  Execute Python code safely in a sandboxed environment.
+  Can run data processing, calculations, file operations, and custom scripts.
+  Perfect for automation, data transformation, and business logic.
+
+author: IVA Core Team
+tags:
+  - automation
+  - code
+  - python
+  - scripting
+  - data-processing
+
+triggers:
+  keywords:
+    - run code
+    - execute python
+    - run script
+    - calculate
+    - compute
+    - process data
+    - transform
+    - automate
+  intents:
+    - execute_code
+    - run_script
+    - automate_task
+
+inputs:
+  - name: code
+    type: string
+    description: Python code to execute
+    required: true
+    
+  - name: timeout
+    type: integer
+    description: Maximum execution time in seconds
+    required: false
+    default: 30
+    
+  - name: variables
+    type: object
+    description: Variables to inject into the execution context
+    required: false
+    default: {}
+
+outputs:
+  - name: result
+    type: any
+    description: Return value from the code execution
+    
+  - name: output
+    type: string
+    description: Standard output from the execution
+    
+  - name: success
+    type: boolean
+    description: Whether execution completed successfully
+    
+  - name: error
+    type: string
+    description: Error message if execution failed
+
+execution:
+  type: python
+  handler: handlers.execute_code
+  timeout: 60
+  
+  # Security settings
+  sandbox: true
+  allowed_imports:
+    - math
+    - datetime
+    - json
+    - re
+    - collections
+    - itertools
+    - functools
+    - statistics
+    - decimal
+    - fractions
+    - random
+    - string
+    - textwrap
+    - csv
+    - pandas
+    - numpy
+
+llm_guidance: |
+  Use this skill when the user wants to:
+  - Run custom Python code
+  - Perform calculations
+  - Transform or process data
+  - Automate repetitive tasks
+  - Create custom logic
+  
+  The code runs in a sandbox with limited imports for security.
+  Available libraries: math, datetime, json, re, pandas, numpy, statistics
+  
+  Example usage:
+  - "Calculate the compound interest for $10000 at 5% for 3 years"
+  - "Convert this JSON to CSV format"
+  - "Filter this data where value > 100"

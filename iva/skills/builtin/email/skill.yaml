@@ -1,0 +1,134 @@
+name: email
+version: "1.0.0"
+description: |
+  Read and send emails using IMAP and SMTP.
+  Can check inbox, read messages, send emails, and manage attachments.
+  Perfect for email automation and business communication.
+
+author: IVA Core Team
+tags:
+  - email
+  - communication
+  - automation
+  - business
+
+triggers:
+  keywords:
+    - email
+    - mail
+    - inbox
+    - send email
+    - check email
+    - read email
+    - compose
+    - message
+  intents:
+    - email_operation
+    - send_message
+    - check_inbox
+
+inputs:
+  - name: action
+    type: string
+    description: Email action to perform
+    required: true
+    options:
+      - check_inbox
+      - read_email
+      - send_email
+      - search_emails
+      - list_folders
+      
+  - name: imap_server
+    type: string
+    description: IMAP server address
+    required: false
+    default: ""
+    
+  - name: smtp_server
+    type: string
+    description: SMTP server address
+    required: false
+    default: ""
+    
+  - name: email_address
+    type: string
+    description: Your email address
+    required: false
+    
+  - name: password
+    type: string
+    description: Email password or app password
+    required: false
+    
+  - name: to
+    type: string
+    description: Recipient email address (for sending)
+    required: false
+    
+  - name: subject
+    type: string
+    description: Email subject
+    required: false
+    
+  - name: body
+    type: string
+    description: Email body content
+    required: false
+    
+  - name: message_id
+    type: string
+    description: Message ID (for reading specific email)
+    required: false
+    
+  - name: search_query
+    type: string
+    description: Search query (for search_emails action)
+    required: false
+    
+  - name: limit
+    type: integer
+    description: Maximum number of emails to fetch
+    required: false
+    default: 10
+
+outputs:
+  - name: emails
+    type: array
+    description: List of emails
+    
+  - name: message
+    type: object
+    description: Single email message
+    
+  - name: success
+    type: boolean
+    description: Whether operation succeeded
+    
+  - name: sent_id
+    type: string
+    description: ID of sent message
+
+execution:
+  type: python
+  handler: handlers.email_action
+  timeout: 60
+
+llm_guidance: |
+  Use this skill when the user wants to:
+  - Check their email inbox
+  - Read specific emails
+  - Send emails
+  - Search through emails
+  
+  IMPORTANT: This skill requires email credentials.
+  The user should set up their IMAP/SMTP settings first.
+  
+  For Gmail: Use App Passwords (requires 2FA enabled)
+  For Outlook: Use App Passwords or OAuth
+  
+  Examples:
+  - "Check my inbox for new emails"
+  - "Read my latest email"
+  - "Send an email to john@example.com"
+  - "Search for emails about the meeting"

@@ -1,0 +1,109 @@
+name: database
+version: "1.0.0"
+description: |
+  Query and manage databases.
+  Supports SQLite databases for local data storage.
+  Can run queries, insert data, and manage tables.
+  Perfect for data validation and business operations.
+
+author: IVA Core Team
+tags:
+  - database
+  - sql
+  - data
+  - storage
+  - business
+
+triggers:
+  keywords:
+    - database
+    - sql query
+    - query data
+    - insert data
+    - update data
+    - table
+    - records
+    - select from
+  intents:
+    - database_operation
+    - query_data
+    - data_management
+
+inputs:
+  - name: action
+    type: string
+    description: Database action to perform
+    required: true
+    options:
+      - query
+      - insert
+      - update
+      - delete
+      - create_table
+      - list_tables
+      - describe_table
+      
+  - name: database
+    type: string
+    description: Path to SQLite database file
+    required: false
+    default: "./data/app.db"
+    
+  - name: query
+    type: string
+    description: SQL query to execute
+    required: false
+    
+  - name: table
+    type: string
+    description: Table name
+    required: false
+    
+  - name: data
+    type: object
+    description: Data to insert/update
+    required: false
+    
+  - name: where
+    type: string
+    description: WHERE clause for update/delete
+    required: false
+
+outputs:
+  - name: rows
+    type: array
+    description: Query results
+    
+  - name: row_count
+    type: integer
+    description: Number of rows affected
+    
+  - name: success
+    type: boolean
+    description: Whether operation succeeded
+    
+  - name: columns
+    type: array
+    description: Column names
+
+execution:
+  type: python
+  handler: handlers.database_action
+  timeout: 30
+  requires:
+    - aiosqlite
+
+llm_guidance: |
+  Use this skill for database operations:
+  - Query data with SQL
+  - Insert new records
+  - Update existing records
+  - Manage database tables
+  
+  Security: Only SELECT queries are allowed by default.
+  INSERT/UPDATE/DELETE require explicit user confirmation.
+  
+  Examples:
+  - "Show me all users from the database"
+  - "Insert a new record into the products table"
+  - "List all tables in the database"

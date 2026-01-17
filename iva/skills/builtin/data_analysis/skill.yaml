@@ -1,0 +1,96 @@
+skill:
+  name: "data_analysis"
+  version: "1.0.0"
+  description: "Analyze CSV and Excel data - statistics, summaries, filtering, and basic visualizations"
+  author: "IVA Core"
+  tags: ["data", "csv", "excel", "analysis", "statistics", "pandas", "builtin"]
+
+  triggers:
+    keywords: ["analyze", "analysis", "statistics", "csv", "excel", "data", "dataframe", "column", "row", "summary", "describe"]
+    file_types: [".csv", ".xlsx", ".xls"]
+    intents: ["data_analysis", "statistics", "data_summary"]
+
+  inputs:
+    - name: operation
+      type: enum
+      description: "The analysis operation to perform"
+      required: true
+      options: ["load", "summary", "describe", "head", "columns", "filter", "value_counts", "correlation"]
+    
+    - name: file_path
+      type: file
+      description: "Path to the CSV or Excel file"
+      required: true
+      accepts: [".csv", ".xlsx", ".xls"]
+    
+    - name: columns
+      type: list
+      description: "Specific columns to analyze (optional)"
+      required: false
+      default: null
+    
+    - name: filter_expr
+      type: str
+      description: "Filter expression for pandas query (e.g., 'age > 30')"
+      required: false
+      default: ""
+    
+    - name: n_rows
+      type: int
+      description: "Number of rows for head/tail operations"
+      required: false
+      default: 10
+
+  outputs:
+    - name: result
+      type: any
+      description: "Analysis result (varies by operation)"
+    
+    - name: success
+      type: bool
+      description: "Whether the operation succeeded"
+    
+    - name: summary
+      type: dict
+      description: "Quick summary of the data"
+
+  execution:
+    type: python
+    handler: "handlers.execute_analysis"
+    timeout_seconds: 60
+    requires:
+      - pandas
+      - openpyxl
+
+  llm_guidance:
+    system_prompt: |
+      You are using the data_analysis skill to work with CSV and Excel files.
+      
+      Available operations:
+      - "load": Load and return basic info about the data
+      - "summary": Get comprehensive summary statistics
+      - "describe": Statistical description (mean, std, min, max, etc.)
+      - "head": Get first N rows
+      - "columns": List all columns with their types
+      - "filter": Filter rows using a pandas query expression
+      - "value_counts": Count unique values in specified columns
+      - "correlation": Compute correlation matrix
+      
+      Always specify the file_path and operation.
+      Use columns parameter to focus on specific columns.
+    
+    examples:
+      - user: "Analyze sales.csv and give me the summary"
+        call: '{"tool": "data_analysis", "arguments": {"operation": "summary", "file_path": "sales.csv"}}'
+      
+      - user: "Show me the first 5 rows of data.xlsx"
+        call: '{"tool": "data_analysis", "arguments": {"operation": "head", "file_path": "data.xlsx", "n_rows": 5}}'
+      
+      - user: "What are the columns in users.csv?"
+        call: '{"tool": "data_analysis", "arguments": {"operation": "columns", "file_path": "users.csv"}}'
+      
+      - user: "Filter orders.csv where amount > 100"
+        call: '{"tool": "data_analysis", "arguments": {"operation": "filter", "file_path": "orders.csv", "filter_expr": "amount > 100"}}'
+      
+      - user: "Show correlation between price and quantity in products.csv"
+        call: '{"tool": "data_analysis", "arguments": {"operation": "correlation", "file_path": "products.csv", "columns": ["price", "quantity"]}}'

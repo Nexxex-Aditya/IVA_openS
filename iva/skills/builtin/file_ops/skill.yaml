@@ -1,0 +1,81 @@
+skill:
+  name: "file_ops"
+  version: "1.0.0"
+  description: "File operations - read, write, list, and get info about files and directories"
+  author: "IVA Core"
+  tags: ["file", "filesystem", "io", "builtin"]
+
+  triggers:
+    keywords: ["file", "read", "write", "list", "directory", "folder", "save", "create", "delete"]
+    file_types: []
+    intents: ["file_read", "file_write", "file_list", "file_info"]
+
+  inputs:
+    - name: operation
+      type: enum
+      description: "The file operation to perform"
+      required: true
+      options: ["read", "write", "list", "info", "exists"]
+    
+    - name: path
+      type: str
+      description: "File or directory path"
+      required: true
+    
+    - name: content
+      type: str
+      description: "Content to write (for write operation)"
+      required: false
+      default: ""
+    
+    - name: encoding
+      type: str
+      description: "File encoding"
+      required: false
+      default: "utf-8"
+
+  outputs:
+    - name: result
+      type: any
+      description: "Operation result (content for read, success status for write, file list for list, etc.)"
+    
+    - name: success
+      type: bool
+      description: "Whether the operation succeeded"
+    
+    - name: error
+      type: str
+      description: "Error message if operation failed"
+
+  execution:
+    type: python
+    handler: "handlers.execute_file_operation"
+    timeout_seconds: 30
+    requires: []
+
+  llm_guidance:
+    system_prompt: |
+      You are using the file_ops skill to work with files and directories.
+      
+      Available operations:
+      - "read": Read file contents
+      - "write": Write content to a file
+      - "list": List files in a directory  
+      - "info": Get file/directory information
+      - "exists": Check if path exists
+      
+      Always specify the operation and path.
+      For write operations, include the content.
+    
+    examples:
+      - user: "Read the file config.json"
+        call: '{"tool": "file_ops", "arguments": {"operation": "read", "path": "config.json"}}'
+      
+      - user: "List all files in the data folder"
+        call: '{"tool": "file_ops", "arguments": {"operation": "list", "path": "./data"}}'
+      
+      - user: "Save 'Hello World' to hello.txt"
+        call: '{"tool": "file_ops", "arguments": {"operation": "write", "path": "hello.txt", "content": "Hello World"}}'
+      
+      - user: "Check if report.pdf exists"
+        call: '{"tool": "file_ops", "arguments": {"operation": "exists", "path": "report.pdf"}}'
